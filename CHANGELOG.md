@@ -2,6 +2,11 @@
 
 Minden itt szereplő verzió egy kiadás. / Every version here is a release.
 
+## 1.0.0
+
+Az első végleges kiadás. Valódi OTP SZÉP Kártyával is kipróbálva; a működése a 0.9.0-hoz képest nem változott. / The first stable
+release. Tried with a real OTP SZÉP card; nothing has changed since 0.9.0.
+
 ## 0.9.0
 
 Próbakiadás OTP SZÉP Kártyához. / Trial release for OTP SZÉP cards.
