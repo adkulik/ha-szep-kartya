@@ -2,6 +2,11 @@
 
 Minden itt szereplő verzió egy kiadás. / Every version here is a release.
 
+## 1.0.1
+
+- A HACS mostantól a kiadáshoz csatolt zip fájlból telepít, így a letöltések száma is látszik. A működés nem változott. / HACS now
+  installs from a zip file attached to the release, so downloads are counted. Nothing else has changed.
+
 ## 1.0.0
 
 Az első végleges kiadás. Valódi OTP SZÉP Kártyával is kipróbálva; a működése a 0.9.0-hoz képest nem változott. / The first stable
