@@ -29,7 +29,7 @@ A költést az egyenleg változásából számolja, ezért azt nem tudja, **hol*
 
 ## Telepítés
 
-1. HACS → jobb felső menü → **Egyéni tárolók** → `https://github.com/adkulik/ha-szep-kartya`, típus: **Integráció**.
+1. HACS (2026.11 óta: Marketplace) → jobb felső menü → **Egyéni tárolók** → `https://github.com/adkulik/ha-szep-kartya`, típus: **Integráció**.
 2. Telepítsd a **SZÉP Kártya** integrációt, és indítsd újra a Home Assistantot.
 3. **Beállítások → Eszközök és szolgáltatások → Integráció hozzáadása → SZÉP Kártya**.
 4. Add meg a 16 jegyű kártyaszámot és a 3 jegyű telekódot. Ha nem változtattad meg, ez a kártyaszám utolsó három számjegye.

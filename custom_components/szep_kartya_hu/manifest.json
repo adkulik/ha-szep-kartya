@@ -1,6 +1,9 @@
 {
   "domain": "szep_kartya_hu",
   "name": "SZÉP Kártya",
+  "categories": [
+    "finance"
+  ],
   "codeowners": [
     "@adkulik"
   ],
