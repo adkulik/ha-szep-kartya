@@ -1,0 +1,45 @@
+{
+  "entity": {
+    "binary_sensor": {
+      "reading_problem": {
+        "default": "mdi:cloud-check-outline",
+        "state": {
+          "on": "mdi:cloud-alert-outline"
+        }
+      }
+    },
+    "button": {
+      "refresh": {
+        "default": "mdi:refresh"
+      }
+    },
+    "event": {
+      "transaction": {
+        "default": "mdi:swap-vertical"
+      }
+    },
+    "sensor": {
+      "accommodation": {
+        "default": "mdi:silverware-fork-knife"
+      },
+      "active_hungarians": {
+        "default": "mdi:run"
+      },
+      "last_change": {
+        "default": "mdi:swap-vertical"
+      },
+      "last_reading": {
+        "default": "mdi:clock-check-outline"
+      },
+      "spent_this_month": {
+        "default": "mdi:cart-outline"
+      },
+      "topped_up_this_month": {
+        "default": "mdi:cash-plus"
+      },
+      "total": {
+        "default": "mdi:credit-card-outline"
+      }
+    }
+  }
+}

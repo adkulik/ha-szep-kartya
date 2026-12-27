@@ -1,0 +1,206 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Which bank issued the card?",
+        "description": "K&H and MBH cards are not supported yet.",
+        "menu_options": {
+          "otp": "OTP Bank"
+        }
+      },
+      "otp": {
+        "title": "OTP SZÉP Kártya",
+        "description": "No login to the customer portal is needed. The balance is read once now, then every hour.",
+        "data": {
+          "card_number": "Card number",
+          "telecode": "TeleKód"
+        },
+        "data_description": {
+          "card_number": "All 16 digits from the front of the card.",
+          "telecode": "3 digits. Unless you changed it, the last three digits of the card number."
+        }
+      },
+      "reconfigure": {
+        "title": "Change the card",
+        "description": "Got a new card or a new TeleKód? Enter it here. Sensors and history stay.",
+        "data": {
+          "card_number": "Card number",
+          "telecode": "TeleKód"
+        },
+        "data_description": {
+          "card_number": "All 16 digits from the front of the card.",
+          "telecode": "3 digits. Unless you changed it, the last three digits of the card number."
+        }
+      },
+      "reauth_confirm": {
+        "title": "TeleKód needed",
+        "description": "The bank did not accept the details of {card}. Enter the current TeleKód. If you have a new card, close this and choose Reconfigure instead.",
+        "data": {
+          "telecode": "TeleKód"
+        },
+        "data_description": {
+          "telecode": "3 digits. Unless you changed it, the last three digits of the card number."
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Wrong card number or TeleKód.",
+      "virtual_card": "This is the number of a virtual card. Use the number on the plastic card.",
+      "card_not_found": "The bank does not find this card. Check the number; if it is right, try again later.",
+      "bank_unavailable": "The bank's system is not available. Try again later.",
+      "cannot_connect": "The bank's website cannot be reached.",
+      "unexpected_response": "The bank sent an answer this integration does not understand.",
+      "captcha": "The bank asks for a CAPTCHA. Try again a few hours later.",
+      "card_blocked": "The card is blocked or not active.",
+      "card_number_format": "The card number has 16 digits.",
+      "telecode_format": "The TeleKód has 3 digits.",
+      "unknown": "Unexpected error. See the log."
+    },
+    "abort": {
+      "already_configured": "This card is already set up.",
+      "reauth_successful": "The card has been updated.",
+      "reconfigure_successful": "The card has been updated."
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "reading_problem": {
+        "name": "Reading problem",
+        "state_attributes": {
+          "reason": {
+            "name": "Reason",
+            "state": {
+              "invalid_auth": "Wrong card number or TeleKód",
+              "virtual_card": "This is the number of a virtual card",
+              "card_not_found": "The bank does not find this card",
+              "bank_unavailable": "The bank's system is not available",
+              "cannot_connect": "The bank's website cannot be reached",
+              "unexpected_response": "The bank sent an answer this integration does not understand",
+              "captcha": "The bank asks for a CAPTCHA",
+              "card_blocked": "The card is blocked or not active"
+            }
+          },
+          "next_attempt": {
+            "name": "Next attempt"
+          }
+        }
+      }
+    },
+    "button": {
+      "refresh": {
+        "name": "Read now"
+      }
+    },
+    "event": {
+      "transaction": {
+        "name": "Transaction",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "spending": "Spending",
+              "top_up": "Top-up"
+            }
+          },
+          "amount": {
+            "name": "Amount"
+          },
+          "balance": {
+            "name": "Balance"
+          },
+          "pocket": {
+            "name": "Pocket",
+            "state": {
+              "accommodation": "Accommodation pocket",
+              "active_hungarians": "Active Hungarians pocket"
+            }
+          }
+        }
+      }
+    },
+    "sensor": {
+      "accommodation": {
+        "name": "Accommodation pocket"
+      },
+      "active_hungarians": {
+        "name": "Active Hungarians pocket"
+      },
+      "total": {
+        "name": "Total balance"
+      },
+      "spent_this_month": {
+        "name": "Spent this month"
+      },
+      "topped_up_this_month": {
+        "name": "Topped up this month"
+      },
+      "last_change": {
+        "name": "Last change",
+        "state_attributes": {
+          "type": {
+            "name": "Type",
+            "state": {
+              "spending": "Spending",
+              "top_up": "Top-up"
+            }
+          },
+          "pocket": {
+            "name": "Pocket",
+            "state": {
+              "accommodation": "Accommodation pocket",
+              "active_hungarians": "Active Hungarians pocket"
+            }
+          },
+          "balance": {
+            "name": "Balance"
+          },
+          "time": {
+            "name": "Time"
+          }
+        }
+      },
+      "last_reading": {
+        "name": "Last successful reading"
+      }
+    }
+  },
+  "exceptions": {
+    "invalid_auth": {
+      "message": "Wrong card number or TeleKód."
+    },
+    "virtual_card": {
+      "message": "This is the number of a virtual card. Use the number on the plastic card."
+    },
+    "card_not_found": {
+      "message": "The bank does not find this card. Check the number; if it is right, try again later."
+    },
+    "bank_unavailable": {
+      "message": "The bank's system is not available. Try again later."
+    },
+    "cannot_connect": {
+      "message": "The bank's website cannot be reached."
+    },
+    "unexpected_response": {
+      "message": "The bank sent an answer this integration does not understand."
+    },
+    "captcha": {
+      "message": "The bank asks for a CAPTCHA. Try again a few hours later."
+    },
+    "card_blocked": {
+      "message": "The card is blocked or not active."
+    }
+  },
+  "issues": {
+    "captcha": {
+      "title": "{card}: the bank asks for a CAPTCHA",
+      "description": "The bank wants to see that a person is asking, so the balance shown may be old. The integration does not get around this; it waits 12 hours and tries again. If something else also reads this balance, such as an older integration, turn that off. You can try sooner with the **Read now** button."
+    },
+    "card_blocked": {
+      "title": "{card}: the card is blocked or not active",
+      "description": "The bank says that this card is blocked or not active. Activate it, or if you got a new card, enter its number with **Reconfigure**. Then press **Read now**."
+    },
+    "stale": {
+      "title": "{card}: no fresh balance for a day",
+      "description": "The balance could not be read for at least 24 hours, so the one shown is old. The **Reading problem** sensor tells the reason. If you got a new card, enter its number with **Reconfigure**. If the bank's own website shows the balance, please report the problem on GitHub."
+    }
+  }
+}

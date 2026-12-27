@@ -1,0 +1,75 @@
+# SZÉP Kártya
+
+A SZÉP Kártyád egyenlege a Home Assistantban. *([English below](#english))*
+
+[![GitHub Sponsors](https://img.shields.io/badge/Sponsor-GitHub-ea4aaa?logo=githubsponsors)](https://github.com/sponsors/adkulik)
+[![Buy Me a Coffee](https://img.shields.io/badge/Buy%20me%20a%20coffee-adkulik-ffdd00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/adkulik)
+
+| Bank | Állapot |
+| --- | --- |
+| OTP | Működik, belépés nélkül: kártyaszám és telekód kell hozzá |
+| K&H, MBH | Még nem. Mindkettő e-mailes kódot kér a belépéshez. **Tesztelőket keresek:** ha van ilyen kártyád, nyiss egy hibajegyet. Kártyaszámot vagy jelszót ne írj bele! |
+
+Ez egy független, nem hivatalos projekt, egyik bankhoz sincs köze.
+
+## Mit kapsz
+
+| Entitás | Mi ez |
+| --- | --- |
+| Szálláshely zseb, Aktív Magyarok zseb | A két zseb egyenlege |
+| Teljes egyenleg | A kettő együtt |
+| Havi költés, Havi feltöltés | A naptári hónap összegei, a telepítéstől számolva |
+| Utolsó változás | Az utolsó költés (mínusz) vagy feltöltés (plusz) |
+| Tranzakció (esemény) | `spending` vagy `top_up`, az összeggel (`amount`), a zsebbel (`pocket`) és az új egyenleggel (`balance`) |
+| Lekérdezési hiba | Bekapcsol, ha a látható egyenleg régi lehet; az okot is mutatja |
+| Utolsó sikeres lekérdezés, Lekérdezés most | Időpont és gomb |
+
+A költést az egyenleg változásából számolja, ezért azt nem tudja, **hol** vásároltál. Az egy órán belüli tételek
+összevonva látszanak: ha ugyanabban az órában feltöltés és költés is történt, csak a különbségük.
+
+## Telepítés
+
+1. HACS → jobb felső menü → **Egyéni tárolók** → `https://github.com/adkulik/ha-szep-kartya`, típus: **Integráció**.
+2. Telepítsd a **SZÉP Kártya** integrációt, és indítsd újra a Home Assistantot.
+3. **Beállítások → Eszközök és szolgáltatások → Integráció hozzáadása → SZÉP Kártya**.
+4. Add meg a 16 jegyű kártyaszámot és a 3 jegyű telekódot. Ha nem változtattad meg, ez a kártyaszám utolsó három számjegye.
+
+Új kártyát vagy telekódot kaptál? Az integráció menüjében válaszd az **Újrakonfigurálást**; az előzmények megmaradnak.
+Ha eddig az `ofalvai/home-assistant-szep-kartya` integrációt használtad, azt kapcsold ki, hogy ne kérdezze le kettő az egyenleget.
+
+## Példa: értesítés költésről
+
+```yaml
+triggers:
+  - trigger: state
+    entity_id: event.otp_szep_kartya_1234_tranzakcio
+    not_from: unavailable
+conditions:
+  - condition: state
+    entity_id: event.otp_szep_kartya_1234_tranzakcio
+    attribute: event_type
+    state: spending
+actions:
+  - action: notify.mobile_app_telefonom
+    data:
+      message: >
+        SZÉP Kártya: {{ trigger.to_state.attributes.amount }} Ft költés,
+        maradt {{ trigger.to_state.attributes.balance }} Ft.
+```
+
+## Hogyan működik
+
+- Óránként egyszer kérdez, az OTP nyilvános egyenleglekérdező oldalán. Hiba után ritkábban. Újraindításkor a tárolt értéket
+  használja, ha az még egy óránál frissebb.
+- Ha a bank captchát kér, 12 órát vár, és szól. A captchát nem kerüli meg.
+- Hibás telekóddal nem próbálkozik újra, hanem bekéri a jót.
+- A kártyaszám és a telekód a saját Home Assistantodban marad (a beállításai között, titkosítatlanul, mint a többi integráció adata),
+  és csak a banknak küldi el. A naplóba és a diagnosztikába nem kerül bele.
+
+## English
+
+Shows the balance of Hungarian OTP SZÉP cards: a sensor per pocket, the total, monthly spending and top-ups, and an event for
+automations. Install it with HACS as a custom repository, restart, then add **SZÉP Kártya** and enter the 16 digits of the card
+and the 3-digit TeleKód. It reads the balance once an hour, less often after failures, and does not get around CAPTCHAs.
+Spending is worked out from balance changes, so it cannot tell where you paid. K&H and MBH cards are not supported yet; testers
+are welcome. This is an unofficial project with no connection to the banks.

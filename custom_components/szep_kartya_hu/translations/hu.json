@@ -1,0 +1,206 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Melyik bank adta ki a kártyát?",
+        "description": "A K&H és az MBH kártyáit még nem támogatja.",
+        "menu_options": {
+          "otp": "OTP Bank"
+        }
+      },
+      "otp": {
+        "title": "OTP SZÉP Kártya",
+        "description": "Nem kell hozzá belépni az ügyfélportálra. Az egyenleget most egyszer, utána óránként olvassa be.",
+        "data": {
+          "card_number": "Kártyaszám",
+          "telecode": "Telekód"
+        },
+        "data_description": {
+          "card_number": "A kártya elején lévő mind a 16 számjegy.",
+          "telecode": "3 számjegy. Ha nem változtattad meg, a kártyaszám utolsó három számjegye."
+        }
+      },
+      "reconfigure": {
+        "title": "Kártya módosítása",
+        "description": "Új kártyát vagy új telekódot kaptál? Itt add meg. A szenzorok és az előzmények megmaradnak.",
+        "data": {
+          "card_number": "Kártyaszám",
+          "telecode": "Telekód"
+        },
+        "data_description": {
+          "card_number": "A kártya elején lévő mind a 16 számjegy.",
+          "telecode": "3 számjegy. Ha nem változtattad meg, a kártyaszám utolsó három számjegye."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Telekód szükséges",
+        "description": "A bank nem fogadta el a(z) {card} adatait. Add meg a jelenlegi telekódot. Ha új kártyád van, zárd be ezt, és válaszd az Újrakonfigurálást.",
+        "data": {
+          "telecode": "Telekód"
+        },
+        "data_description": {
+          "telecode": "3 számjegy. Ha nem változtattad meg, a kártyaszám utolsó három számjegye."
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Hibás kártyaszám vagy telekód.",
+      "virtual_card": "Ez egy virtuális kártya száma. A plasztikkártyán lévő számot add meg.",
+      "card_not_found": "A bank nem találja ezt a kártyát. Ellenőrizd a számot; ha jó, próbáld újra később.",
+      "bank_unavailable": "A bank rendszere nem érhető el. Próbáld újra később.",
+      "cannot_connect": "A bank weboldala nem érhető el.",
+      "unexpected_response": "A bank olyan választ küldött, amelyet az integráció nem ismer.",
+      "captcha": "A bank captchát kér. Próbáld újra néhány óra múlva.",
+      "card_blocked": "A kártya le van tiltva vagy nem aktív.",
+      "card_number_format": "A kártyaszám 16 számjegyből áll.",
+      "telecode_format": "A telekód 3 számjegyből áll.",
+      "unknown": "Váratlan hiba. A részletek a naplóban vannak."
+    },
+    "abort": {
+      "already_configured": "Ez a kártya már be van állítva.",
+      "reauth_successful": "A kártya adatai frissültek.",
+      "reconfigure_successful": "A kártya adatai frissültek."
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "reading_problem": {
+        "name": "Lekérdezési hiba",
+        "state_attributes": {
+          "reason": {
+            "name": "Ok",
+            "state": {
+              "invalid_auth": "Hibás kártyaszám vagy telekód",
+              "virtual_card": "Ez egy virtuális kártya száma",
+              "card_not_found": "A bank nem találja ezt a kártyát",
+              "bank_unavailable": "A bank rendszere nem érhető el",
+              "cannot_connect": "A bank weboldala nem érhető el",
+              "unexpected_response": "A bank olyan választ küldött, amelyet az integráció nem ismer",
+              "captcha": "A bank captchát kér",
+              "card_blocked": "A kártya le van tiltva vagy nem aktív"
+            }
+          },
+          "next_attempt": {
+            "name": "Következő próba"
+          }
+        }
+      }
+    },
+    "button": {
+      "refresh": {
+        "name": "Lekérdezés most"
+      }
+    },
+    "event": {
+      "transaction": {
+        "name": "Tranzakció",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "spending": "Költés",
+              "top_up": "Feltöltés"
+            }
+          },
+          "amount": {
+            "name": "Összeg"
+          },
+          "balance": {
+            "name": "Egyenleg"
+          },
+          "pocket": {
+            "name": "Zseb",
+            "state": {
+              "accommodation": "Szálláshely zseb",
+              "active_hungarians": "Aktív Magyarok zseb"
+            }
+          }
+        }
+      }
+    },
+    "sensor": {
+      "accommodation": {
+        "name": "Szálláshely zseb"
+      },
+      "active_hungarians": {
+        "name": "Aktív Magyarok zseb"
+      },
+      "total": {
+        "name": "Teljes egyenleg"
+      },
+      "spent_this_month": {
+        "name": "Havi költés"
+      },
+      "topped_up_this_month": {
+        "name": "Havi feltöltés"
+      },
+      "last_change": {
+        "name": "Utolsó változás",
+        "state_attributes": {
+          "type": {
+            "name": "Típus",
+            "state": {
+              "spending": "Költés",
+              "top_up": "Feltöltés"
+            }
+          },
+          "pocket": {
+            "name": "Zseb",
+            "state": {
+              "accommodation": "Szálláshely zseb",
+              "active_hungarians": "Aktív Magyarok zseb"
+            }
+          },
+          "balance": {
+            "name": "Egyenleg"
+          },
+          "time": {
+            "name": "Időpont"
+          }
+        }
+      },
+      "last_reading": {
+        "name": "Utolsó sikeres lekérdezés"
+      }
+    }
+  },
+  "exceptions": {
+    "invalid_auth": {
+      "message": "Hibás kártyaszám vagy telekód."
+    },
+    "virtual_card": {
+      "message": "Ez egy virtuális kártya száma. A plasztikkártyán lévő számot add meg."
+    },
+    "card_not_found": {
+      "message": "A bank nem találja ezt a kártyát. Ellenőrizd a számot; ha jó, próbáld újra később."
+    },
+    "bank_unavailable": {
+      "message": "A bank rendszere nem érhető el. Próbáld újra később."
+    },
+    "cannot_connect": {
+      "message": "A bank weboldala nem érhető el."
+    },
+    "unexpected_response": {
+      "message": "A bank olyan választ küldött, amelyet az integráció nem ismer."
+    },
+    "captcha": {
+      "message": "A bank captchát kér. Próbáld újra néhány óra múlva."
+    },
+    "card_blocked": {
+      "message": "A kártya le van tiltva vagy nem aktív."
+    }
+  },
+  "issues": {
+    "captcha": {
+      "title": "{card}: a bank captchát kér",
+      "description": "A bank ellenőrizni akarja, hogy ember kérdez, ezért a látható egyenleg régi lehet. Az integráció ezt nem kerüli meg: 12 órát vár, aztán újra próbálja. Ha más is lekérdezi ezt az egyenleget, például egy régebbi integráció, azt kapcsold ki. A **Lekérdezés most** gombbal hamarabb is próbálkozhatsz."
+    },
+    "card_blocked": {
+      "title": "{card}: a kártya le van tiltva vagy nem aktív",
+      "description": "A bank szerint ez a kártya le van tiltva vagy nem aktív. Aktiváld, vagy ha új kártyát kaptál, add meg a számát az **Újrakonfigurálás** menüpontban. Utána nyomd meg a **Lekérdezés most** gombot."
+    },
+    "stale": {
+      "title": "{card}: egy napja nincs friss egyenleg",
+      "description": "Legalább 24 órája nem sikerült beolvasni az egyenleget, ezért a látható érték régi. Az okot a **Lekérdezési hiba** szenzor mutatja. Ha új kártyát kaptál, add meg a számát az **Újrakonfigurálás** menüpontban. Ha a bank saját oldala mutatja az egyenleget, jelezd a hibát a GitHubon."
+    }
+  }
+}
