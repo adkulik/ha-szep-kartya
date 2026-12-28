@@ -63,13 +63,16 @@ actions:
   használja, ha az még egy óránál frissebb.
 - Ha a bank captchát kér, 12 órát vár, és szól. A captchát nem kerüli meg.
 - Hibás telekóddal nem próbálkozik újra, hanem bekéri a jót.
-- A kártyaszám és a telekód a saját Home Assistantodban marad (a beállításai között, titkosítatlanul, mint a többi integráció adata),
-  és csak a banknak küldi el. A naplóba és a diagnosztikába nem kerül bele.
+- A kártyaszámot és a telekódot a saját Home Assistantod tárolja, és csak a banknak küldi el. A naplóba és a diagnosztikába nem
+  kerülnek bele. A Home Assistant a beállításokat nem titkosítja, ezért védd a hozzáférést: használj kétlépcsős belépést és
+  titkosított biztonsági mentést. Lejárati dátumot és CVC-kódot az integráció nem kér.
 
 ## English
 
 Shows the balance of Hungarian OTP SZÉP cards: a sensor per pocket, the total, monthly spending and top-ups, and an event for
 automations. Install it with HACS as a custom repository, restart, then add **SZÉP Kártya** and enter the 16 digits of the card
 and the 3-digit TeleKód. It reads the balance once an hour, less often after failures, and does not get around CAPTCHAs.
-Spending is worked out from balance changes, so it cannot tell where you paid. K&H and MBH cards are not supported yet; testers
+Spending is worked out from balance changes, so it cannot tell where you paid. The card number and the TeleKód are
+stored in your own Home Assistant, which does not encrypt its settings, and are sent only to the bank; the expiry date and the CVC
+are never asked for. K&H and MBH cards are not supported yet; testers
 are welcome. This is an unofficial project with no connection to the banks.
