@@ -8,7 +8,7 @@ A SZÉP Kártyád egyenlege a Home Assistantban. *([English below](#english))*
 | Bank | Állapot |
 | --- | --- |
 | OTP | Működik, belépés nélkül: kártyaszám és telekód kell hozzá |
-| K&H, MBH | Még nem. Mindkettő e-mailes kódot kér a belépéshez. **Tesztelőket keresek:** ha van ilyen kártyád, nyiss egy hibajegyet. Kártyaszámot vagy jelszót ne írj bele! |
+| K&H, MBH | Még nem. Mindkettő e-mailes kódot kér a belépéshez.
 
 Ez egy független, nem hivatalos projekt, egyik bankhoz sincs köze.
 
