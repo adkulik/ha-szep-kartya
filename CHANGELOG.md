@@ -2,6 +2,13 @@
 
 Minden itt szereplő verzió egy kiadás. / Every version here is a release.
 
+## 1.0.2
+
+- Ha a bank magát a kártyát utasítja el, az integráció ezt mondja, és nem azt, hogy ismeretlen választ kapott. A bank hibakódja a
+  naplóba kerül, kártyaadat nélkül. / When the bank refuses the card itself, the integration now says so. The bank's error code goes
+  to the log, without any card data.
+- Azt a választ is elfogadja, amelyben csak az egyik zseb szerepel. / It also accepts an answer with only one of the pockets.
+
 ## 1.0.1
 
 - A HACS mostantól a kiadáshoz csatolt zip fájlból telepít, így a letöltések száma is látszik. A működés nem változott. / HACS now

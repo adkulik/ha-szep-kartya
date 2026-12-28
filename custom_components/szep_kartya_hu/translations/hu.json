@@ -54,7 +54,8 @@
       "card_blocked": "A kártya le van tiltva vagy nem aktív.",
       "card_number_format": "A kártyaszám 16 számjegyből áll.",
       "telecode_format": "A telekód 3 számjegyből áll.",
-      "unknown": "Váratlan hiba. A részletek a naplóban vannak."
+      "unknown": "Váratlan hiba. A részletek a naplóban vannak.",
+      "card_problem": "A bank hibát jelez ennél a kártyánál. Próbáld ki az OTP egyenleglekérdező oldalán; ha ott sem megy, az OTP ügyfélszolgálata tud segíteni."
     },
     "abort": {
       "already_configured": "Ez a kártya már be van állítva.",
@@ -77,7 +78,8 @@
               "cannot_connect": "A bank weboldala nem érhető el",
               "unexpected_response": "A bank olyan választ küldött, amelyet az integráció nem ismer",
               "captcha": "A bank captchát kér",
-              "card_blocked": "A kártya le van tiltva vagy nem aktív"
+              "card_blocked": "A kártya le van tiltva vagy nem aktív",
+              "card_problem": "A bank hibát jelez ennél a kártyánál"
             }
           },
           "next_attempt": {
@@ -187,6 +189,9 @@
     },
     "card_blocked": {
       "message": "A kártya le van tiltva vagy nem aktív."
+    },
+    "card_problem": {
+      "message": "A bank hibát jelez ennél a kártyánál. Próbáld ki az OTP egyenleglekérdező oldalán; ha ott sem megy, az OTP ügyfélszolgálata tud segíteni."
     }
   },
   "issues": {

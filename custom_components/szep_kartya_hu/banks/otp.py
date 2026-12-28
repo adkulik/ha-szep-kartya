@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import logging
 import re
 from decimal import Decimal, InvalidOperation
 from typing import Any
@@ -16,6 +17,8 @@ from . import (
     CredentialsError,
     TemporaryError,
 )
+
+_LOGGER = logging.getLogger(__name__)
 
 BASE_URL = "https://magan.szepkartya.otpportalok.hu"
 PAGE_URL = f"{BASE_URL}/egyenleglekerdezes/"
@@ -100,12 +103,23 @@ def parse_answer(text: str) -> dict[str, int]:
             raise CredentialsError(reason)
         if reason := TEMPORARY_REASONS.get(message):
             raise TemporaryError(reason)
+        # The bank's own page shows "there is a problem with the card" for every other code.
+        _LOGGER.warning("The bank refused the query with a code that is not known yet: %s", _safe_code(message))
+        raise TemporaryError("card_problem")
     raise TemporaryError("unexpected_response")
+
+
+def _safe_code(message: str) -> str:
+    """Let only something that looks like a code into the log, never free text or a card number."""
+    if re.fullmatch(r"[A-Za-z0-9_-]{1,60}", message) and not re.search(r"[0-9]{4}", message):
+        return message
+    return "(not shown, it does not look like a code)"
 
 
 def _parse_balances(fields: dict[str, Any]) -> dict[str, int]:
     balances = {pocket: _parse_amount(fields[field]) for pocket, field in POCKET_FIELDS.items() if field in fields}
-    if POCKET_ACCOMMODATION not in balances:
+    # The bank's own page also accepts an answer with only one of the pockets.
+    if not balances:
         raise TemporaryError("unexpected_response")
     return balances
 

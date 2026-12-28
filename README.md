@@ -29,8 +29,9 @@ A költést az egyenleg változásából számolja, ezért azt nem tudja, **hol*
 
 ## Telepítés
 
-1. HACS (2026.11 óta: Marketplace) → jobb felső menü → **Egyéni tárolók** → `https://github.com/adkulik/ha-szep-kartya`, típus: **Integráció**.
-2. Telepítsd a **SZÉP Kártya** integrációt, és indítsd újra a Home Assistantot.
+1. Nyisd meg a Marketplace-t (2026.11 előtt: HACS), és keress rá: **SZÉP Kártya**. Ha még nem találod, mert a felvétele a
+   katalógusba folyamatban van: jobb felső menü → **Egyéni tárolók** → `https://github.com/adkulik/ha-szep-kartya`, típus: **Integráció**.
+2. Telepítsd, és indítsd újra a Home Assistantot.
 3. **Beállítások → Eszközök és szolgáltatások → Integráció hozzáadása → SZÉP Kártya**.
 4. Add meg a 16 jegyű kártyaszámot és a 3 jegyű telekódot. Ha nem változtattad meg, ez a kártyaszám utolsó három számjegye.
 
@@ -70,7 +71,8 @@ actions:
 ## English
 
 Shows the balance of Hungarian OTP SZÉP cards: a sensor per pocket, the total, monthly spending and top-ups, and an event for
-automations. Install it with HACS as a custom repository, restart, then add **SZÉP Kártya** and enter the 16 digits of the card
+automations. Search for it in the Marketplace (HACS before 2026.11), or add this
+repository there as a custom one while it is not in the catalog yet. Restart, then add **SZÉP Kártya** and enter the 16 digits of the card
 and the 3-digit TeleKód. It reads the balance once an hour, less often after failures, and does not get around CAPTCHAs.
 Spending is worked out from balance changes, so it cannot tell where you paid. The card number and the TeleKód are
 stored in your own Home Assistant, which does not encrypt its settings, and are sent only to the bank; the expiry date and the CVC

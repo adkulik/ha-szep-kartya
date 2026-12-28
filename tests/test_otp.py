@@ -45,7 +45,7 @@ def test_blank_is_zero_and_missing_active_pocket_is_left_out() -> None:
         ("HI", "virtualis_kartya", CredentialsError, "virtual_card"),
         ("HI", "nincs_kartya", TemporaryError, "card_not_found"),
         ("HI", "api_nem_elerheto", TemporaryError, "bank_unavailable"),
-        ("HI", "valami_uj", TemporaryError, "unexpected_response"),
+        ("HI", "valami_uj", TemporaryError, "card_problem"),
     ],
 )
 def test_errors(result, message, error, reason) -> None:
@@ -111,3 +111,19 @@ async def test_page_without_token(hass, aioclient_mock) -> None:
 def test_unknown_bank() -> None:
     with pytest.raises(ValueError):
         create_client("bank", None, {})
+
+
+def test_accommodation_pocket_may_be_missing() -> None:
+    only = json.dumps([{"EREDMENY": "OK", "UZENET": {"szamla_osszeg8": 5}}])
+    assert parse_answer(only) == {"active_hungarians": 5}
+
+
+@pytest.mark.parametrize(
+    ("message", "logged"),
+    [("valami_uj", True), (f"hiba_{CARD}", False), ("Kedves Teszt Elek", False)],
+)
+def test_unknown_code_is_logged_only_if_it_is_a_code(caplog, message, logged) -> None:
+    with pytest.raises(TemporaryError):
+        parse_answer(json.dumps([{"EREDMENY": "HI", "UZENET": message}]))
+    assert (message in caplog.text) is logged
+    assert "refused the query" in caplog.text

@@ -54,7 +54,8 @@
       "card_blocked": "The card is blocked or not active.",
       "card_number_format": "The card number has 16 digits.",
       "telecode_format": "The TeleKód has 3 digits.",
-      "unknown": "Unexpected error. See the log."
+      "unknown": "Unexpected error. See the log.",
+      "card_problem": "The bank reports a problem with this card. Try the balance query on OTP's website; if that fails too, OTP's customer service can help."
     },
     "abort": {
       "already_configured": "This card is already set up.",
@@ -77,7 +78,8 @@
               "cannot_connect": "The bank's website cannot be reached",
               "unexpected_response": "The bank sent an answer this integration does not understand",
               "captcha": "The bank asks for a CAPTCHA",
-              "card_blocked": "The card is blocked or not active"
+              "card_blocked": "The card is blocked or not active",
+              "card_problem": "The bank reports a problem with this card"
             }
           },
           "next_attempt": {
@@ -187,6 +189,9 @@
     },
     "card_blocked": {
       "message": "The card is blocked or not active."
+    },
+    "card_problem": {
+      "message": "The bank reports a problem with this card. Try the balance query on OTP's website; if that fails too, OTP's customer service can help."
     }
   },
   "issues": {
