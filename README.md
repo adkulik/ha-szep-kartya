@@ -1,9 +1,14 @@
+<p align="center"><img src="https://raw.githubusercontent.com/adkulik/ha-szep-kartya/main/custom_components/szep_kartya_hu/brand/icon.png" alt="SZÉP Kártya logo" width="128"></p>
+
 # SZÉP Kártya
 
-A SZÉP Kártyád egyenlege a Home Assistantban. *([English below](#english))*
+[![HACS Default](https://img.shields.io/badge/HACS-Default-41BDF5.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=adkulik&repository=ha-szep-kartya&category=integration)
+[![GitHub release](https://img.shields.io/github/v/release/adkulik/ha-szep-kartya)](https://github.com/adkulik/ha-szep-kartya/releases)
+[![License](https://img.shields.io/github/license/adkulik/ha-szep-kartya)](LICENSE)
+[![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-adkulik-FFDD00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/adkulik)
+[![GitHub Sponsors](https://img.shields.io/badge/GitHub%20Sponsors-adkulik-EA4AAA?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/adkulik)
 
-[![GitHub Sponsors](https://img.shields.io/badge/Sponsor-GitHub-ea4aaa?logo=githubsponsors)](https://github.com/sponsors/adkulik)
-[![Buy Me a Coffee](https://img.shields.io/badge/Buy%20me%20a%20coffee-adkulik-ffdd00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/adkulik)
+A SZÉP Kártyád egyenlege a Home Assistantban. *([English below](#english))*
 
 | Bank | Állapot |
 | --- | --- |
@@ -74,6 +79,13 @@ actions:
   kerülnek bele. A Home Assistant a beállításokat nem titkosítja, ezért védd a hozzáférést: használj kétlépcsős belépést és
   titkosított biztonsági mentést. Lejárati dátumot és CVC-kódot az integráció nem kér.
 
+## Támogatás
+
+Az integráció ingyenes, és az is marad. Ha hasznosnak találod, támogathatod a további fejlesztést:
+
+<a href="https://buymeacoffee.com/adkulik"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me a Coffee" height="50"></a>
+<a href="https://github.com/sponsors/adkulik"><img src="https://raw.githubusercontent.com/adkulik/ha-szep-kartya/main/images/github-sponsors-button.png" alt="Sponsor on GitHub" height="50"></a>
+
 ## English
 
 Shows the balance of Hungarian OTP SZÉP cards: a sensor per pocket, the total, monthly spending and top-ups, and an event for
@@ -87,3 +99,10 @@ are welcome. This is an unofficial project with no connection to the banks.
 
 [![Open your Home Assistant instance and open SZÉP Kártya in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=adkulik&repository=ha-szep-kartya&category=integration)
 [![Open your Home Assistant instance and start setting up SZÉP Kártya.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=szep_kartya_hu)
+
+### Support
+
+This integration is free and will stay free. If you find it useful, you can support further development:
+
+<a href="https://buymeacoffee.com/adkulik"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me a Coffee" height="50"></a>
+<a href="https://github.com/sponsors/adkulik"><img src="https://raw.githubusercontent.com/adkulik/ha-szep-kartya/main/images/github-sponsors-button.png" alt="Sponsor on GitHub" height="50"></a>
