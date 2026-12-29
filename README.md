@@ -31,7 +31,7 @@ A költést az egyenleg változásából számolja, ezért azt nem tudja, **hol*
 
 1. Nyisd meg a Marketplace-t (2026.11 előtt: HACS), és keress rá: **SZÉP Kártya**, vagy használd ezt a gombot:
 
-   [![Nyisd meg a SZÉP Kártya-t a saját Home Assistantod Marketplace-ében.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=adkulik&repository=ha-szep-kartya&category=integration)
+   [![Nyisd meg a SZÉP Kártya-t a saját Home Assistantod Marketplace-ében.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=adkulik&repository=ha-szep-kartya&category=integration)
 
    Ha még nem találod, mert a felvétele a katalógusba folyamatban van: jobb felső menü → **Egyéni tárolók** →
    `https://github.com/adkulik/ha-szep-kartya`, típus: **Integráció**.
@@ -85,5 +85,5 @@ stored in your own Home Assistant, which does not encrypt its settings, and are 
 are never asked for. K&H and MBH cards are not supported yet; testers
 are welcome. This is an unofficial project with no connection to the banks.
 
-[![Open your Home Assistant instance and open SZÉP Kártya in the Marketplace.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=adkulik&repository=ha-szep-kartya&category=integration)
+[![Open your Home Assistant instance and open SZÉP Kártya in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=adkulik&repository=ha-szep-kartya&category=integration)
 [![Open your Home Assistant instance and start setting up SZÉP Kártya.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=szep_kartya_hu)
