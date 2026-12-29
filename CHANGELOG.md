@@ -2,6 +2,10 @@
 
 Minden itt szereplő verzió egy kiadás. / Every version here is a release.
 
+## 1.0.3
+
+- README: új fejléc (logó és egy sor jelvény) és Támogatás rész Buy Me a Coffee és GitHub Sponsors gombbal. Más nem változott. / README: new header and a Support section. Nothing else has changed.
+
 ## 1.0.2
 
 - Ha a bank magát a kártyát utasítja el, az integráció ezt mondja, és nem azt, hogy ismeretlen választ kapott. A bank hibakódja a
