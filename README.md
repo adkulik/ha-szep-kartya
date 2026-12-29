@@ -29,10 +29,16 @@ A költést az egyenleg változásából számolja, ezért azt nem tudja, **hol*
 
 ## Telepítés
 
-1. Nyisd meg a Marketplace-t (2026.11 előtt: HACS), és keress rá: **SZÉP Kártya**. Ha még nem találod, mert a felvétele a
-   katalógusba folyamatban van: jobb felső menü → **Egyéni tárolók** → `https://github.com/adkulik/ha-szep-kartya`, típus: **Integráció**.
+1. Nyisd meg a Marketplace-t (2026.11 előtt: HACS), és keress rá: **SZÉP Kártya**, vagy használd ezt a gombot:
+
+   [![Nyisd meg a SZÉP Kártya-t a saját Home Assistantod Marketplace-ében.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=adkulik&repository=ha-szep-kartya&category=integration)
+
+   Ha még nem találod, mert a felvétele a katalógusba folyamatban van: jobb felső menü → **Egyéni tárolók** →
+   `https://github.com/adkulik/ha-szep-kartya`, típus: **Integráció**.
 2. Telepítsd, és indítsd újra a Home Assistantot.
-3. **Beállítások → Eszközök és szolgáltatások → Integráció hozzáadása → SZÉP Kártya**.
+3. **Beállítások → Eszközök és szolgáltatások → Integráció hozzáadása → SZÉP Kártya**, vagy használd ezt a gombot:
+
+   [![Nyisd meg a saját Home Assistantodat, és kezdd el a SZÉP Kártya beállítását.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=szep_kartya_hu)
 4. Add meg a 16 jegyű kártyaszámot és a 3 jegyű telekódot. Ha nem változtattad meg, ez a kártyaszám utolsó három számjegye.
 
 Új kártyát vagy telekódot kaptál? Az integráció menüjében válaszd az **Újrakonfigurálást**; az előzmények megmaradnak.
@@ -78,3 +84,6 @@ Spending is worked out from balance changes, so it cannot tell where you paid. T
 stored in your own Home Assistant, which does not encrypt its settings, and are sent only to the bank; the expiry date and the CVC
 are never asked for. K&H and MBH cards are not supported yet; testers
 are welcome. This is an unofficial project with no connection to the banks.
+
+[![Open your Home Assistant instance and open SZÉP Kártya in the Marketplace.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=adkulik&repository=ha-szep-kartya&category=integration)
+[![Open your Home Assistant instance and start setting up SZÉP Kártya.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=szep_kartya_hu)
